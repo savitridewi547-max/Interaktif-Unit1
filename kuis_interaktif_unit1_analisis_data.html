@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kuis Unit 1 - Analisis Data dan Peluang</title>
+<style>
+:root{--blue:#2867b2;--blue2:#dceeff;--green:#55a96b;--green2:#e4f6e7;--ink:#24334a;--yellow:#ffe59a;--pink:#ffe3e8}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Trebuchet MS",Arial,sans-serif;color:var(--ink);background:linear-gradient(145deg,#e8f6ff,#f5fff0);min-height:100vh}
+header{background:linear-gradient(100deg,#2775c8,#55a96b);color:white;text-align:center;padding:24px 16px 30px;border-radius:0 0 28px 28px}
+header .tag{display:inline-block;background:#ffffff30;border:1px solid #ffffff70;padding:6px 14px;border-radius:30px;font-size:13px}
+h1{margin:12px 0 6px;font-size:clamp(25px,5vw,38px)}
+header p{margin:0;font-size:15px}
+main{max-width:820px;margin:22px auto;padding:0 14px 40px}
+.card{background:white;border:2px solid #d9eaff;border-radius:22px;padding:22px;margin:16px 0;box-shadow:0 8px 22px #37689b12}
+h2{color:var(--blue);margin:0 0 12px;font-size:23px}
+h3{margin:0 0 10px}
+p{line-height:1.55}
+button{border:0;border-radius:14px;padding:12px 18px;font-weight:700;font-size:15px;cursor:pointer;background:var(--blue);color:white;margin:5px;box-shadow:0 3px 0 #174c8c}
+button:hover{filter:brightness(1.06);transform:translateY(-1px)}
+button.secondary{background:var(--green);box-shadow:0 3px 0 #347b47}
+button.light{background:#e9f3ff;color:var(--blue);box-shadow:none;border:1px solid #b9d8fa}
+button:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.center{text-align:center}
+.hidden{display:none!important}
+.bigemoji{font-size:42px;letter-spacing:8px;margin:14px 0}
+.pill{display:inline-block;background:var(--blue2);color:var(--blue);padding:6px 12px;border-radius:20px;font-weight:bold;font-size:13px}
+.options{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0}
+.option{background:#f0f7ff;color:var(--ink);border:2px solid #c6def8;box-shadow:none;min-height:56px}
+.option.selected{border-color:var(--blue);background:#dceeff}
+.option.correct{background:#dcf7df;border-color:#55a96b;color:#185c2a}
+.option.wrong{background:#ffe5e5;border-color:#dc7777;color:#8a2222}
+.feedback{padding:13px 15px;border-radius:14px;margin:12px 0;line-height:1.5}
+.good{background:var(--green2);border:1px solid #a9dcb1}
+.try{background:#fff3d6;border:1px solid #f2d27c}
+.progress{height:10px;background:#e8eff7;border-radius:20px;overflow:hidden;margin:12px 0}
+.progress span{display:block;height:100%;background:linear-gradient(90deg,#2878cb,#64b875);width:0;transition:.3s}
+.object-grid{display:flex;flex-wrap:wrap;gap:9px;justify-content:center;margin:18px auto;max-width:480px}
+.obj{font-size:32px;background:#f5f9ff;border:2px solid #d7e7f7;border-radius:12px;width:58px;height:58px;display:grid;place-items:center}
+.tally{font-size:27px;letter-spacing:4px;background:#f5f9ff;padding:12px;border-radius:12px;min-height:58px}
+.small{font-size:13px;color:#5d6d80}
+.score{font-size:42px;font-weight:800;color:var(--green)}
+footer{text-align:center;color:#6b7d90;font-size:12px;padding:18px}
+@media(max-width:520px){.card{padding:17px}.options{grid-template-columns:1fr}.option{min-height:48px}.obj{width:50px;height:50px}}
+</style>
+</head>
+<body>
+<header>
+  <span class="tag">MATEMATIKA • KELAS 1 SD/MI</span>
+  <h1>🌈 Ayo Bermain Data! 🌈</h1>
+  <p>Unit 1: Menyortir, Mengelompokkan, dan Menghitung dengan Turus</p>
+</header>
+<main>
+<section id="intro" class="card center">
+  <div class="bigemoji">🖍️ 🔵 🟡 🟢</div>
+  <h2>Selamat Datang, Anak Hebat!</h2>
+  <p>Yuk, belajar mengelompokkan benda, menghitung jumlahnya, dan mencatat dengan turus. Kerjakan aktivitas dan latihan dengan semangat, ya!</p>
+  <button onclick="start()">Mulai Belajar 🚀</button>
+</section>
+
+<section id="activity1" class="card hidden">
+  <span class="pill">AKTIVITAS 1</span>
+  <h2>🔎 Ayo Kelompokkan Benda!</h2>
+  <p>Perhatikan benda-benda berikut. Pilih warna yang jumlah bendanya paling banyak.</p>
+  <div class="object-grid" aria-label="Benda warna-warni">
+    <span class="obj">🔴</span><span class="obj">🔵</span><span class="obj">🔴</span><span class="obj">🟡</span>
+    <span class="obj">🔴</span><span class="obj">🟢</span><span class="obj">🔵</span><span class="obj">🔴</span>
+    <span class="obj">🟡</span><span class="obj">🔴</span><span class="obj">🟢</span><span class="obj">🔵</span>
+  </div>
+  <div class="options">
+    <button class="option" onclick="checkGroup('Merah',this)">🔴 Merah</button>
+    <button class="option" onclick="checkGroup('Biru',this)">🔵 Biru</button>
+    <button class="option" onclick="checkGroup('Kuning',this)">🟡 Kuning</button>
+    <button class="option" onclick="checkGroup('Hijau',this)">🟢 Hijau</button>
+  </div>
+  <div id="groupFeedback" aria-live="polite"></div>
+  <div class="center"><button id="toActivity2" class="secondary hidden" onclick="show('activity2')">Lanjut ke Aktivitas 2 ➜</button></div>
+</section>
+
+<section id="activity2" class="card hidden">
+  <span class="pill">AKTIVITAS 2</span>
+  <h2>✏️ Ayo Membuat Turus!</h2>
+  <p>Bayangkan ada <b>8 tepukan</b>. Tekan tombol tambah turus satu kali untuk setiap tepukan. Ingat, garis kelima dibuat miring!</p>
+  <div class="center">
+    <div class="tally" id="tally" aria-live="polite">Belum ada turus</div>
+    <h3 id="tallyCount">Jumlah: 0</h3>
+    <button onclick="addTally()">Tambah 1 turus +</button>
+    <button class="light" onclick="resetTally()">Ulangi</button>
+    <div id="tallyFeedback"></div>
+    <button id="toQuiz" class="secondary hidden" onclick="beginQuiz()">Mulai Latihan Formatif ➜</button>
+  </div>
+</section>
+
+<section id="quiz" class="card hidden">
+  <span class="pill">LATIHAN FORMATIF UNIT 1</span>
+  <h2 id="qTitle">Soal 1</h2>
+  <div class="progress"><span id="bar"></span></div>
+  <p id="question"></p>
+  <div id="visual" class="center"></div>
+  <div id="answers" class="options"></div>
+  <div id="feedback" aria-live="polite"></div>
+  <div class="center"><button id="next" class="secondary hidden" onclick="nextQuestion()">Soal Berikutnya ➜</button></div>
+</section>
+
+<section id="result" class="card center hidden">
+  <div class="bigemoji">🏆 ⭐ 🎉</div>
+  <h2>Hebat! Kamu Sudah Selesai!</h2>
+  <div class="score" id="score">0/3</div>
+  <p id="resultText"></p>
+  <button onclick="restart()">Ulangi dari Awal 🔄</button>
+</section>
+</main>
+<footer>E-Modul Analisis Data dan Peluang • Kelas I SD/MI</footer>
+<script>
+const sections=['intro','activity1','activity2','quiz','result'];
+function show(id){sections.forEach(s=>document.getElementById(s).classList.toggle('hidden',s!==id));}
+function start(){show('activity1');}
+function checkGroup(answer,btn){
+  document.querySelectorAll('#activity1 .option').forEach(b=>b.classList.remove('correct','wrong'));
+  const fb=document.getElementById('groupFeedback');
+  if(answer==='Merah'){
+    btn.classList.add('correct');
+    fb.innerHTML='<div class="feedback good">🎉 Benar! Ada 5 benda merah. Merah adalah kelompok yang paling banyak.</div>';
+    document.getElementById('toActivity2').classList.remove('hidden');
+  }else{
+    btn.classList.add('wrong');
+    fb.innerHTML='<div class="feedback try">Belum tepat. Coba hitung satu per satu. Warna merah ada 5 benda. Yuk, coba lagi!</div>';
+  }
+}
+let tallyCount=0;
+function tallyText(n){
+  if(n===0)return 'Belum ada turus';
+  let groups=Math.floor(n/5), rest=n%5, out=[];
+  for(let i=0;i<groups;i++)out.push('||||╱');
+  if(rest)out.push('|'.repeat(rest));
+  return out.join('   ');
+}
+function addTally(){
+  if(tallyCount<8)tallyCount++;
+  document.getElementById('tally').textContent=tallyText(tallyCount);
+  document.getElementById('tallyCount').textContent='Jumlah: '+tallyCount;
+  const fb=document.getElementById('tallyFeedback');
+  if(tallyCount===8){
+    fb.innerHTML='<div class="feedback good">Hebat! Turusmu menunjukkan 8. Ada 1 kelompok lima dan 3 garis. Jadi, 5 + 3 = 8.</div>';
+    document.getElementById('toQuiz').classList.remove('hidden');
+  }else{
+    fb.innerHTML='<div class="feedback try">Terus tambahkan turus sampai berjumlah 8, ya!</div>';
+  }
+}
+function resetTally(){tallyCount=0;document.getElementById('tally').textContent='Belum ada turus';document.getElementById('tallyCount').textContent='Jumlah: 0';document.getElementById('tallyFeedback').innerHTML='';document.getElementById('toQuiz').classList.add('hidden');}
+const questions=[
+ {q:'Rani punya 5 krayon merah, 3 krayon biru, dan 2 krayon kuning. Ada berapa warna krayon Rani?',opts:['2 warna','3 warna','5 warna'],a:1,why:'Ada 3 warna, yaitu merah, biru, dan kuning. Jadi jawabannya 3 warna.',visual:'🖍️ 🔴 5 &nbsp; 🔵 3 &nbsp; 🟡 2'},
+ {q:'Lihat turus berikut. Berapa banyak benda pada turus itu?',opts:['5 benda','7 benda','8 benda'],a:2,why:'Turus terdiri atas 1 kelompok lima dan 3 garis. Jadi 5 + 3 = 8 benda.',visual:'<div class="tally">||||╱ &nbsp; |||</div>'},
+ {q:'Dika punya 6 kancing. Turus mana yang menunjukkan 6 kancing?',opts:['||||','||||╱ |','||||╱ ||'],a:1,why:'Enam terdiri atas satu kelompok lima dan satu garis lagi. Jadi 5 + 1 = 6.',visual:'🔵 🔵 🔵 🔵 🔵 🔵'}
+];
+let qi=0,correct=0,answered=false;
+function beginQuiz(){qi=0;correct=0;show('quiz');renderQuestion();}
+function renderQuestion(){
+ answered=false;
+ const q=questions[qi];
+ document.getElementById('qTitle').textContent='Soal '+(qi+1)+' dari '+questions.length;
+ document.getElementById('bar').style.width=((qi)/questions.length*100)+'%';
+ document.getElementById('question').textContent=q.q;
+ document.getElementById('visual').innerHTML='<div class="bigemoji">'+q.visual+'</div>';
+ const area=document.getElementById('answers');area.innerHTML='';
+ q.opts.forEach((o,i)=>{const b=document.createElement('button');b.className='option';b.textContent=String.fromCharCode(65+i)+'. '+o;b.onclick=()=>answer(i,b);area.appendChild(b);});
+ document.getElementById('feedback').innerHTML='';
+ document.getElementById('next').classList.add('hidden');
+}
+function answer(i,btn){
+ if(answered)return;answered=true;
+ const q=questions[qi],buttons=[...document.querySelectorAll('#answers button')];
+ buttons.forEach((b,j)=>{b.disabled=true;if(j===q.a)b.classList.add('correct');});
+ const fb=document.getElementById('feedback');
+ if(i===q.a){correct++;fb.innerHTML='<div class="feedback good">✅ Benar! '+q.why+'</div>';}
+ else{btn.classList.add('wrong');fb.innerHTML='<div class="feedback try">Belum tepat, tidak apa-apa! '+q.why+'</div>';}
+ document.getElementById('bar').style.width=((qi+1)/questions.length*100)+'%';
+ document.getElementById('next').textContent=qi===questions.length-1?'Lihat Hasil 🌟':'Soal Berikutnya ➜';
+ document.getElementById('next').classList.remove('hidden');
+}
+function nextQuestion(){qi++;if(qi<questions.length)renderQuestion();else finish();}
+function finish(){show('result');document.getElementById('score').textContent=correct+'/3';document.getElementById('resultText').textContent=correct===3?'Luar biasa! Semua jawabanmu benar.':correct===2?'Bagus! Ayo pelajari lagi bagian yang masih keliru.':'Terima kasih sudah mencoba! Yuk, ulangi materi turus dan kelompok benda.';}
+function restart(){resetTally();document.getElementById('groupFeedback').innerHTML='';document.getElementById('toActivity2').classList.add('hidden');show('intro');}
+</script>
+</body>
+</html>
